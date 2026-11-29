@@ -1,0 +1,74 @@
+.nf-seccion {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 0;
+  background: linear-gradient(180deg, #ffffff 0%, #eaf4fb 100%);
+}
+
+.nf-icono {
+  font-size: 4rem;
+  margin-bottom: 0.5rem;
+}
+
+.nf-codigo {
+  font-size: clamp(5rem, 18vw, 9rem);
+  font-weight: 800;
+  line-height: 1;
+  margin: 0;
+  color: #004b93;
+  letter-spacing: 0.05em;
+}
+
+.nf-titulo {
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  font-weight: 700;
+  color: #003366;
+  margin: 1rem 0 0.75rem;
+}
+
+.nf-texto {
+  max-width: 520px;
+  margin: 0 auto 2rem;
+  color: #6c757d;
+  line-height: 1.7;
+}
+
+.nf-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+.nf-btn-primario {
+  background-color: #004b93;
+  color: #ffffff;
+  border: 2px solid #004b93;
+  border-radius: 999px;
+  padding: 0.6rem 1.75rem;
+  font-weight: 600;
+}
+
+.nf-btn-primario:hover,
+.nf-btn-primario:focus {
+  background-color: #003366;
+  border-color: #003366;
+  color: #ffffff;
+}
+
+.nf-btn-secundario {
+  background-color: transparent;
+  color: #004b93;
+  border: 2px solid #004b93;
+  border-radius: 999px;
+  padding: 0.6rem 1.75rem;
+  font-weight: 600;
+}
+
+.nf-btn-secundario:hover,
+.nf-btn-secundario:focus {
+  background-color: #004b93;
+  color: #ffffff;
+}

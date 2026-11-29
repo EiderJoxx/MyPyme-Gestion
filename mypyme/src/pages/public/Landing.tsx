@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import Carrusel2 from "../../components/Carrusel2";
 import {
   mensajeReserva,
@@ -567,7 +567,7 @@ export default function Landing() {
       </section>
 
       <a
-        href="https://wa.me/573163628861?text=Hola,%20quisiera%20más%20información%20sobre%20Playa%20Aescondidas"
+        href="https://wa.me/573150619207?text=Hola,%20quisiera%20más%20información%20sobre%20Playa%20Aescondidas"
         target="_blank"
         rel="noreferrer"
         className="whatsapp-float"
