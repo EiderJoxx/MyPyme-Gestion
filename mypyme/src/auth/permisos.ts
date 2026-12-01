@@ -16,7 +16,7 @@ export const RUTA_INICIAL: Record<Rol, string> = {
 
 export const DESCRIPCION_ROL: Record<Rol, string> = {
   SuperAdmin:
-    "Control total. Unico autorizado para crear administradores con llave maestra",
+    "Unico autorizado para crear administradores con llave maestra",
   Administrador:
     "Gestion completa del negocio. No puede crear otros administradores",
   Vendedor:
