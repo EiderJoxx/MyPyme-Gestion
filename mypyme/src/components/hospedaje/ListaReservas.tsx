@@ -64,8 +64,6 @@ export default function ListaReservas({
   const [filtro, setFiltro] = useState<Filtro>("Por llegar");
   const [busqueda, setBusqueda] = useState("");
   const hoy = hoyISO();
-
-  // Estados para el formulario de abono en línea
   const [abonando, setAbonando] = useState<{ r: Reserva; saldo: number } | null>(null);
   const [montoAbono, setMontoAbono] = useState("");
   const [errorAbono, setErrorAbono] = useState("");
@@ -207,7 +205,6 @@ export default function ListaReservas({
                       </div>
                     </div>
 
-                    {/* FORMULARIO DE ABONO EN LÍNEA */}
                     {abonando?.r.id === r.id && (
                       <div className="bg-light p-3 rounded mb-3 border">
                         <p className="small fw-bold mb-2">Registrar abono</p>

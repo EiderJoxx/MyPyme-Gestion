@@ -2,7 +2,6 @@ import { api, qs } from "../utils/api";
 import type { Insumo, InsumoCreate } from "../types";
 
 export const insumosService = {
-  // Cualquier usuario con sesión
   listar: (f: { categoria?: string; soloStockBajo?: boolean } = {}) =>
     api<Insumo[]>(
       `/Insumos${qs({
@@ -12,7 +11,6 @@ export const insumosService = {
     ),
   obtener: (id: number) => api<Insumo>(`/Insumos/${id}`),
 
-  // Solo Administrador. El PUT NO modifica el stock (se cambia con movimientos)
   crear: (i: InsumoCreate) =>
     api<Insumo>("/Insumos", { method: "POST", body: JSON.stringify(i) }),
   actualizar: (id: number, i: InsumoCreate) =>

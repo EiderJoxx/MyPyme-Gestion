@@ -17,8 +17,6 @@ export default function Sidebar() {
 
   const esSuperAdmin = usuario.rol === "SuperAdmin";
 
-  // Si es SuperAdmin, solo le mostramos la ruta de Usuarios. 
-  // Si es cualquier otro, usamos la lógica de permisos normal.
   const visibles = ENLACES.filter((e) => {
     if (esSuperAdmin) {
       return e.ruta === "/admin/usuarios";

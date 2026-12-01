@@ -5,7 +5,6 @@ interface Props {
   onAgregar: (bebida: Omit<Bebida, "id">) => void;
 }
 
-// Reduce la foto para que ocupe poco espacio al guardarla
 function reducirImagen(archivo: File, maximo = 480): Promise<string> {
   return new Promise((resolve, reject) => {
     const lector = new FileReader();

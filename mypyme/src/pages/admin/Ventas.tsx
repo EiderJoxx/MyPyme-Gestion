@@ -36,9 +36,7 @@ export default function Ventas() {
   );
   const totalHoy = misVentasHoy.reduce((suma, o) => suma + totalOrden(o), 0);
 
-  // CORRECCIÓN 2: Hacemos la función async y devolvemos el string | null
   async function alCobrar(id: number, metodo: MetodoPago): Promise<string | null> {
-    // El backend descuenta el stock automáticamente, solo cobramos
     return await cobrar(id, metodo);
   }
 
@@ -117,7 +115,6 @@ export default function Ventas() {
             <ListaOrdenes
               ordenes={visibles}
               onCobrar={alCobrar}
-              // CORRECCIÓN 3: Le pasamos una promesa nula ya que aquí no se permite anular
               onAnular={async () => null}
               puedeAnular={false}
             />

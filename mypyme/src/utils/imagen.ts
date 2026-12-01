@@ -1,4 +1,3 @@
-// Reduce la foto para que ocupe poco espacio al guardarla
 export function reducirImagen(archivo: File, maximo = 480): Promise<string> {
   return new Promise((resolve, reject) => {
     const lector = new FileReader();

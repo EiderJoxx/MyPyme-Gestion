@@ -35,7 +35,7 @@ export function useGastos() {
   function guardar(datos: Omit<Gasto, "id">, id?: number) {
     return intentar(async () => {
       const cuerpo: GastoCreate = {
-        fecha: datos.fecha || null, // sin fecha, el servidor usa la actual
+        fecha: datos.fecha || null, 
         categoria: datos.categoria,
         descripcion: datos.descripcion?.trim() || null,
         proveedor: datos.proveedor?.trim() || null,

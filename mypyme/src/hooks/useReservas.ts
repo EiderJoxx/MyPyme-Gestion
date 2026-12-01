@@ -3,7 +3,6 @@ import { reservasService } from "../services/reservasService";
 import { intentar, mensajeError } from "../utils/api";
 import type { EstadoReserva, Reserva, ReservaCreate } from "../types";
 
-// Fechas como "YYYY-MM-DD" para los <input type="date"> y los utils de fechas
 const normalizar = (r: Reserva): Reserva => ({
   ...r,
   checkIn: r.checkIn.slice(0, 10),
@@ -47,7 +46,6 @@ export function useReservas() {
     void recargar();
   }, [recargar]);
 
-  // Todas devuelven null si salió bien, o el mensaje de error del servidor
   function crear(datos: ReservaCreate) {
     return intentar(async () => {
       await reservasService.crear(aCuerpo(datos));
@@ -62,8 +60,6 @@ export function useReservas() {
     });
   }
 
-  // El servidor también cambia la habitación: CheckIn la pone Ocupada y
-  // CheckOut la pone en Limpieza. Recarga las habitaciones después de llamarla.
   function cambiarEstado(id: number, estado: EstadoReserva) {
     return intentar(async () => {
       await reservasService.cambiarEstado(id, estado);

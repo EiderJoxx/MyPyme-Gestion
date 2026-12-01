@@ -13,8 +13,8 @@ export interface HabitacionPublica {
   id: string | number;
   nombre: string;
   capacidad: number;
-  precio: number; // por noche
-  ocupadas: RangoOcupado[]; // reservas existentes de esa habitación
+  precio: number; 
+  ocupadas: RangoOcupado[]; 
 }
 
 type Props = { habitaciones: HabitacionPublica[]; negocio?: string };

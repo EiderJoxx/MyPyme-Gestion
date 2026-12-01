@@ -45,8 +45,6 @@ export function useHabitaciones() {
     void recargar();
   }, [recargar]);
 
-  // Crear, editar, cambiar estado y eliminar son solo Administrador.
-  // Todas devuelven null si salió bien, o el mensaje de error.
   function agregar(nueva: HabitacionCreate) {
     return intentar(async () => {
       await habitacionesService.crear(aCuerpo(nueva));

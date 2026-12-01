@@ -58,7 +58,6 @@ export default function Usuarios() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  // Contamos también a los SuperAdmins para que el resumen sea exacto
   const administradores = usuarios.filter((u) => u.rol === "Administrador" || u.rol === "SuperAdmin").length;
   const vendedores = usuarios.filter((u) => u.rol === "Vendedor").length;
 

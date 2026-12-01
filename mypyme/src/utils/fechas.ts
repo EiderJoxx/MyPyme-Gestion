@@ -1,4 +1,3 @@
-// Las fechas se manejan como texto AAAA-MM-DD para evitar errores de zona horaria
 export const hoyISO = () => new Date().toLocaleDateString("en-CA");
 
 function partes(iso: string) {

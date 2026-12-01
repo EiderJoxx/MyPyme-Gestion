@@ -92,7 +92,6 @@ export function calcularResumen(
       });
     });
 
-  // Hospedaje: lo cobrado (anticipos y abonos) de reservas no canceladas, a la fecha de entrada
   const reservasCobradas = reservas.filter(
     (r) => r.estado !== "Cancelada" && r.anticipo > 0 && enRango(r.checkIn),
   );

@@ -7,12 +7,10 @@ import type {
 } from "../types";
 
 export const habitacionesService = {
-  // Requiere sesión
   listar: (estado?: EstadoHabitacion) =>
     api<Habitacion[]>(`/Habitaciones${qs({ estado })}`),
   obtener: (id: number) => api<Habitacion>(`/Habitaciones/${id}`),
 
-  // Solo Administrador
   crear: (h: HabitacionCreate) =>
     api<Habitacion>("/Habitaciones", { method: "POST", body: JSON.stringify(h) }),
   actualizar: (id: number, h: HabitacionCreate) =>
@@ -24,7 +22,6 @@ export const habitacionesService = {
     }),
   eliminar: (id: number) => api<void>(`/Habitaciones/${id}`, { method: "DELETE" }),
 
-  // Públicos (sin sesión): para el landing
   disponibles: (entrada: string, salida: string) =>
     api<Habitacion[]>(`/Habitaciones/disponibles${qs({ entrada, salida })}`),
   ocupacion: (id: number) => api<RangoOcupado[]>(`/Habitaciones/${id}/ocupacion`),

@@ -6,7 +6,6 @@ const aHex = (bytes: Uint8Array) =>
 export const generarSalt = () =>
   aHex(crypto.getRandomValues(new Uint8Array(16)));
 
-// Cifra la contraseña con SHA-256
 export async function hashClave(clave: string, salt: string) {
   const datos = new TextEncoder().encode(salt + clave);
   const resumen = await crypto.subtle.digest("SHA-256", datos);

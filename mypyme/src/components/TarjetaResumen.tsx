@@ -4,8 +4,8 @@ export interface TarjetaResumenProps {
   titulo: string;
   valor: string | number;
   subtexto?: string;
-  tendencia?: string; // Ej: "+12% este mes"
-  esPositivo?: boolean; // Para cambiar el color de la tendencia (verde / rojo)
+  tendencia?: string; 
+  esPositivo?: boolean; 
   icono?: React.ReactNode;
 }
 
@@ -43,6 +43,4 @@ export const TarjetaResumen: React.FC<TarjetaResumenProps> = ({
     </div>
   );
 };
-
-// Exportación por defecto para evitar problemas de compatibilidad en las importaciones
 export default TarjetaResumen;

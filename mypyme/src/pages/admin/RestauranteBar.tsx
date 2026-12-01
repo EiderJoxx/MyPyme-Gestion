@@ -65,14 +65,12 @@ export default function RestauranteBar() {
     return err;
   }
 
-  // CORRECCIÓN: Agregamos Promise<string | null> y el return
   async function alCobrar(id: number, metodo: MetodoPago): Promise<string | null> {
     const err = await cobrar(id, metodo);
     resultado(err, "Orden cobrada y stock descontado.");
     return err;
   }
 
-  // CORRECCIÓN: Agregamos Promise<string | null> y el return
   async function alAnular(id: number): Promise<string | null> {
     const err = await anular(id);
     resultado(err, "Orden anulada correctamente.");

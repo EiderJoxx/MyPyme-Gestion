@@ -10,7 +10,6 @@ import { reservasService } from "../../services/reservasService";
 import type { Habitacion, ReservaPublicaRespuesta } from "../../types";
 import "../../css/Landing.css";
 
-// Fecha local en formato "YYYY-MM-DD" (sin desfase por zona horaria)
 const aISO = (d: Date) =>
   new Date(d.getTime() - d.getTimezoneOffset() * 60000)
     .toISOString()
@@ -30,7 +29,7 @@ const formInicial = {
   salida: "",
   personas: 1,
   habitacionId: 0,
-  sitio: "", // honeypot
+  sitio: "", 
 };
 
 export default function Landing() {
@@ -40,7 +39,7 @@ export default function Landing() {
   >([]);
   const [cargandoHab, setCargandoHab] = useState(true);
   const [errorHab, setErrorHab] = useState("");
-  const [version, setVersion] = useState(0); // fuerza recargar la disponibilidad
+  const [version, setVersion] = useState(0);
   const [enviando, setEnviando] = useState(false);
   const [errorForm, setErrorForm] = useState("");
   const [confirmacion, setConfirmacion] = useState<{
@@ -50,7 +49,6 @@ export default function Landing() {
 
   const rangoValido =
     form.entrada !== "" && form.salida !== "" && form.entrada < form.salida;
-  // Sin fechas válidas se muestra la disponibilidad de hoy
   const entradaConsulta = rangoValido ? form.entrada : hoyISO();
   const salidaConsulta = rangoValido ? form.salida : mananaISO();
 
@@ -79,7 +77,6 @@ export default function Landing() {
     };
   }, [entradaConsulta, salidaConsulta, version]);
 
-  // Si la elegida ya no está libre en esas fechas, se usa la primera de la lista
   const habitacionSeleccionada =
     habitacionesDisponibles.find((h) => h.id === Number(form.habitacionId)) ??
     habitacionesDisponibles[0];
@@ -122,8 +119,6 @@ export default function Landing() {
       return;
     }
 
-    // Se abre la pestaña ahora, con el clic del usuario, para que el navegador
-    // no la bloquee; después de guardar se le asigna la dirección de WhatsApp
     const ventana = window.open("", "_blank");
     setEnviando(true);
     try {
@@ -153,7 +148,7 @@ export default function Landing() {
       if (ventana) ventana.location.href = enlace;
       setConfirmacion({ respuesta: r, enlace });
       setForm(formInicial);
-      setVersion((v) => v + 1); // esa habitación ya no debe aparecer libre
+      setVersion((v) => v + 1); 
     } catch (err) {
       ventana?.close();
       setErrorForm(
@@ -484,7 +479,6 @@ export default function Landing() {
                           </div>
                         </div>
 
-                        {/* Campo trampa anti-bots (honeypot) */}
                         <div
                           style={{
                             position: "absolute",

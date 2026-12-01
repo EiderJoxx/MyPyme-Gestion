@@ -12,11 +12,10 @@ import type {
 export interface FiltroReservas {
   habitacionId?: number;
   estado?: EstadoReserva;
-  desde?: string; // "2026-11-01"
+  desde?: string; 
   hasta?: string;
 }
 
-// Todo este controlador es solo Administrador
 export const reservasService = {
   listar: (f: FiltroReservas = {}) => api<Reserva[]>(`/Reservas${qs({ ...f })}`),
   obtener: (id: number) => api<Reserva>(`/Reservas/${id}`),

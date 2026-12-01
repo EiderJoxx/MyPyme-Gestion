@@ -10,7 +10,6 @@ import type {
   ItemOrden,
 } from "../types";
 
-// Convierte el JSON del backend (detalles) al formato del frontend (items)
 const normalizarOrden = (o: any): Orden => ({
   id: o.id,
   mesa: o.mesa,
@@ -20,10 +19,10 @@ const normalizarOrden = (o: any): Orden => ({
   metodoPago: o.metodoPago,
   vendedorId: o.vendedorId,
   vendedor: o.vendedorNombre,
-  // Forzamos el tipado de retorno a ItemOrden para que TypeScript esté feliz
+
   items: (o.detalles || []).map((d: any): ItemOrden => ({
     itemId: d.itemMenuId,
-    nombre: d.itemMenuNombre || "Sin nombre", // Previene que sea undefined
+    nombre: d.itemMenuNombre || "Sin nombre", 
     area: d.area,
     precio: d.precioUnitario || 0,
     cantidad: d.cantidad || 1,
@@ -82,7 +81,7 @@ export function useRestauranteBar() {
 
   function guardarOrden(
     mesa: number,
-    items: ItemOrden[], // CORREGIDO: Ya no es any[], ahora es ItemOrden[]
+    items: ItemOrden[], 
     nota: string,
     vendedor?: { id: number; nombre: string }
   ) {

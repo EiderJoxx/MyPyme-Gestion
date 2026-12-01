@@ -8,14 +8,13 @@ import type {
 export interface FiltroMovimientos {
   insumoId?: number;
   tipo?: TipoMovimiento;
-  desde?: string; // "2026-11-01"
+  desde?: string; 
   hasta?: string;
 }
 
 export const movimientosService = {
   listar: (f: FiltroMovimientos = {}) =>
     api<MovimientoInventario[]>(`/MovimientosInventario${qs({ ...f })}`),
-  // Entrada suma, Salida resta, Ajuste = nuevo stock. No hay editar ni borrar.
   registrar: (m: MovimientoInventarioCreate) =>
     api<MovimientoInventario>("/MovimientosInventario", {
       method: "POST",

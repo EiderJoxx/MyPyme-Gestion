@@ -48,7 +48,6 @@ export function useInventario() {
       setError(null);
       const [ins, mov] = await Promise.all([
         insumosService.listar(),
-        // Los movimientos son solo del Administrador
         esAdmin
           ? movimientosService.listar()
           : Promise.resolve([] as MovimientoInventario[]),
@@ -66,7 +65,6 @@ export function useInventario() {
     void recargar();
   }, [recargar]);
 
-  // Todas devuelven null si salió bien, o el mensaje de error del servidor
   function guardarInsumo(datos: InsumoCreate, id?: number) {
     return intentar(async () => {
       try {

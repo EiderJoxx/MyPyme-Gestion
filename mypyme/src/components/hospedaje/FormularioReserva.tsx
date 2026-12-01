@@ -39,7 +39,6 @@ export default function FormularioReserva({
   const fechasValidas = entradaValida && salida > entrada;
   const nPersonas = Number(personas) || 1;
 
-  // Al editar, la reserva no se compara contra sí misma
   const otras = reservas.filter((r) => r.id !== editando?.id);
 
   const libres = fechasValidas
@@ -57,7 +56,6 @@ export default function FormularioReserva({
 
   const habitacion = libres.find((h) => String(h.id) === habitacionId);
   const noches = fechasValidas ? nochesEntre(entrada, salida) : 0;
-  // Si no cambia de habitación se conserva el precio de la reserva original
   const precioNoche = habitacion
     ? habitacion.id === editando?.habitacionId
       ? editando.precioNoche

@@ -157,7 +157,6 @@ export default function Login() {
         </form>
       </div>
 
-      {/* Ola decorativa */}
       <div className="login-wave-container">
         <svg
           viewBox="0 0 1200 120"
